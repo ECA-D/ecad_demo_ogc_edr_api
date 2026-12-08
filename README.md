@@ -28,7 +28,7 @@ The MyBinder session is temporary. Any files created during the session, such as
 
 ## Project Context
 
-The examples use the ECA&D non-blended collection exposed through the EUMETNET Climate Observations API:
+The examples use the ECA&D non-blended and blended collections exposed through the EUMETNET Climate Observations API:
 
 https://api.meteogate.eu/eu-eumetnet-climate-observations/v1
 
@@ -40,11 +40,17 @@ Technical API documentation, examples, and settings are available from the API d
 
 https://api.meteogate.eu/eu-eumetnet-climate-observations/v1/docs
 
+## Station provider details
+
+Add `verbose=true` to `/collections/{collection_id}/locations` for either `ecad-nonblended` or `ecad-blended` to include `properties.provider` in each station feature. The default response contains station metadata such as name, coordinates, and elevation. The verbose response adds the providers, variables, and time ranges for each station. For blended series, it also identifies the source stations and synoptic messages that contribute to the series.
+
+Use `bbox` or `country_code` to keep verbose responses small. For example, `/collections/ecad-nonblended/locations?country_code=NL&verbose=true` requests provider details for stations in the Netherlands.
+
 ## Contents
 
 - `basic_demo.ipynb`: beginner-friendly walkthrough. It configures the API endpoint, retrieves station metadata with `/locations`, requests one station with `/locations/{id}`, queries observations with `/cube`, summarizes the returned station data, and downloads station data as NetCDF with `f=netCDF4`. Each request prints the API URL before processing the response.  
   [Open `basic_demo.ipynb` on MyBinder](https://mybinder.org/v2/gh/ECA-D/ecad_rodeo_demo/main?urlpath=%2Fdoc%2Ftree%2Fbasic_demo.ipynb)
-- `advanced_demo.ipynb`: extended demonstration. It inspects collection metadata, plots the ECA&D station network, requests a De Bilt time series, demonstrates polygon queries using the Rhine basin, compares the number of stations in that polygon between the non-blended and blended collections, and shows the provider lineage of stations (`verbose=true`). The request helper also prints the URL for every API call.  
+- `advanced_demo.ipynb`: extended demonstration. It inspects collection metadata, plots the ECA&D station network, requests a De Bilt time series, demonstrates polygon queries using the Rhine basin, compares the number of stations in that polygon between the non-blended and blended collections, and uses `verbose=true` to compare provider lineage for both collections. The request helper also prints the URL for every API call.\
   [Open `advanced_demo.ipynb` on MyBinder](https://mybinder.org/v2/gh/ECA-D/ecad_rodeo_demo/main?urlpath=%2Fdoc%2Ftree%2Fadvanced_demo.ipynb)
 - `blending_demo.ipynb`: explains how the blended collection is built up over time. It uses De Kooy, the example from the ECA&D help text, and Lauwersoog, which is extended with synoptic messages. It shows the provider lineage over time, and how to filter `/locations` with `bbox` or `country_code` when using `verbose=true`.  
   [Open `blending_demo.ipynb` on MyBinder](https://mybinder.org/v2/gh/ECA-D/ecad_rodeo_demo/main?urlpath=%2Fdoc%2Ftree%2Fblending_demo.ipynb)
