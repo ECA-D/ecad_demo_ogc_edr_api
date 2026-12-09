@@ -1,23 +1,23 @@
 # ECA&D RODEO MyBinder tutorial
 
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/ECA-D/ecad_rodeo_demo/main?urlpath=%2Fdoc%2Ftree%2Fbasic_demo.ipynb)
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/ECA-D/ecad_rodeo_demo/main?urlpath=%2Fdoc%2Ftree%2F0_getting_started.ipynb)
 [![Test notebooks](https://github.com/ECA-D/ecad_rodeo_demo/actions/workflows/notebooks.yml/badge.svg)](https://github.com/ECA-D/ecad_rodeo_demo/actions/workflows/notebooks.yml)
 
 ## Start here
 
-Work in [`basic_demo.ipynb`](basic_demo.ipynb) for the hands-on tutorial. Run it from top to bottom, then change `collection` in **Setup** from `ecad-nonblended` to `ecad-blended` and run the same station, bounding-box, and NetCDF examples again. The final example compares both collections for the same station.
+Work in [`0_getting_started.ipynb`](0_getting_started.ipynb) for the hands-on tutorial. Run it from top to bottom, then change `collection` in **Setup** from `ecad-nonblended` to `ecad-blended` and run the same station, bounding-box, and NetCDF examples again. The final example compares both collections for the same station.
 
-[Open the hands-on tutorial on MyBinder](https://mybinder.org/v2/gh/ECA-D/ecad_rodeo_demo/main?urlpath=%2Fdoc%2Ftree%2Fbasic_demo.ipynb)
+[Open the hands-on tutorial on MyBinder](https://mybinder.org/v2/gh/ECA-D/ecad_rodeo_demo/main?urlpath=%2Fdoc%2Ftree%2F0_getting_started.ipynb)
 
 ## Follow-up notebooks
 
-Each follow-up runs independently. Choose the one that matches what you want to explore.
+After the hands-on tutorial, explore how to discover and query non-blended data, then see how blended series are built and compare the collections across a region. Each notebook also runs independently.
 
 | What you want to do | Notebook | What you will work through |
 | --- | --- | --- |
-| Query and map a region | [`advanced_demo.ipynb`](advanced_demo.ipynb) | Find stations, query an illustrative Rhine-area polygon, and compare station coverage and provider lineage across both collections. [Open on MyBinder](https://mybinder.org/v2/gh/ECA-D/ecad_rodeo_demo/main?urlpath=%2Fdoc%2Ftree%2Fadvanced_demo.ipynb) |
-| Trace how a blended series is built | [`blending_demo.ipynb`](blending_demo.ipynb) | Find a station with verbose metadata, match contributing sources to the De Kooy precipitation series, and inspect a synoptic extension at Lauwersoog. [Open on MyBinder](https://mybinder.org/v2/gh/ECA-D/ecad_rodeo_demo/main?urlpath=%2Fdoc%2Ftree%2Fblending_demo.ipynb) |
-| Discover API parameters and interpret non-blended data | [`ecad_nonblended_api_demo.ipynb`](ecad_nonblended_api_demo.ipynb) | Use the collection metadata and OpenAPI to build a small query, read CoverageJSON and quality flags, and inspect API errors. [Open on MyBinder](https://mybinder.org/v2/gh/ECA-D/ecad_rodeo_demo/main?urlpath=%2Fdoc%2Ftree%2Fecad_nonblended_api_demo.ipynb) |
+| Discover API parameters and interpret non-blended data | [`1_nonblended_api_discovery.ipynb`](1_nonblended_api_discovery.ipynb) | Use the collection metadata and OpenAPI to build a small query, read CoverageJSON and quality flags, and inspect API errors. [Open on MyBinder](https://mybinder.org/v2/gh/ECA-D/ecad_rodeo_demo/main?urlpath=%2Fdoc%2Ftree%2F1_nonblended_api_discovery.ipynb) |
+| Trace how a blended series is built | [`2_blended_series_and_lineage.ipynb`](2_blended_series_and_lineage.ipynb) | Find a station with verbose metadata, match contributing sources to the De Kooy precipitation series, and inspect a synoptic extension at Lauwersoog. [Open on MyBinder](https://mybinder.org/v2/gh/ECA-D/ecad_rodeo_demo/main?urlpath=%2Fdoc%2Ftree%2F2_blended_series_and_lineage.ipynb) |
+| Query and map a region | [`3_regional_queries.ipynb`](3_regional_queries.ipynb) | Find stations, query an illustrative Rhine-area polygon, and compare station coverage and provider lineage across both collections. [Open on MyBinder](https://mybinder.org/v2/gh/ECA-D/ecad_rodeo_demo/main?urlpath=%2Fdoc%2Ftree%2F3_regional_queries.ipynb) |
 
 ## What Is MyBinder?
 
