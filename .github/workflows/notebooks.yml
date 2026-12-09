@@ -56,3 +56,11 @@ jobs:
             --execute blending_demo.ipynb \
             --output /tmp/blending_demo.executed.ipynb \
             --ExecutePreprocessor.timeout=1200
+
+      - name: Execute non-blended API discovery notebook
+        run: |
+          jupyter nbconvert \
+            --to notebook \
+            --execute ecad_nonblended_api_demo.ipynb \
+            --output /tmp/ecad_nonblended_api_demo.executed.ipynb \
+            --ExecutePreprocessor.timeout=1200
