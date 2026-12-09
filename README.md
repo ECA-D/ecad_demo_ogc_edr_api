@@ -1,13 +1,13 @@
 # ECA&D OGC EDR API MyBinder tutorial
 
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/ECA-D/ecad_rodeo_demo/main?urlpath=%2Fdoc%2Ftree%2F0_getting_started.ipynb)
-[![Test notebooks](https://github.com/ECA-D/ecad_rodeo_demo/actions/workflows/notebooks.yml/badge.svg)](https://github.com/ECA-D/ecad_rodeo_demo/actions/workflows/notebooks.yml)
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/ECA-D/ecad_demo_ogc_edr_api/main?urlpath=%2Fdoc%2Ftree%2F0_getting_started.ipynb)
+[![Test notebooks](https://github.com/ECA-D/ecad_demo_ogc_edr_api/actions/workflows/notebooks.yml/badge.svg)](https://github.com/ECA-D/ecad_demo_ogc_edr_api/actions/workflows/notebooks.yml)
 
 ## Start here
 
 Work in [`0_getting_started.ipynb`](0_getting_started.ipynb) for the hands-on tutorial. Run it from top to bottom, then change `collection` in **Setup** from `ecad-nonblended` to `ecad-blended` and run the same station, bounding-box, and NetCDF examples again. The final example compares both collections for the same station.
 
-[Open the hands-on tutorial on MyBinder](https://mybinder.org/v2/gh/ECA-D/ecad_rodeo_demo/main?urlpath=%2Fdoc%2Ftree%2F0_getting_started.ipynb)
+[Open the hands-on tutorial on MyBinder](https://mybinder.org/v2/gh/ECA-D/ecad_demo_ogc_edr_api/main?urlpath=%2Fdoc%2Ftree%2F0_getting_started.ipynb)
 
 ## Follow-up notebooks
 
@@ -15,20 +15,15 @@ After the hands-on tutorial, explore how to discover and query non-blended data,
 
 | What you want to do | Notebook | What you will work through |
 | --- | --- | --- |
-| Discover API parameters and interpret non-blended data | [`1_nonblended_api_discovery.ipynb`](1_nonblended_api_discovery.ipynb) | Use the collection metadata and OpenAPI to build a small query, read CoverageJSON and quality flags, and inspect API errors. [Open on MyBinder](https://mybinder.org/v2/gh/ECA-D/ecad_rodeo_demo/main?urlpath=%2Fdoc%2Ftree%2F1_nonblended_api_discovery.ipynb) |
-| Trace how a blended series is built | [`2_blended_series_and_lineage.ipynb`](2_blended_series_and_lineage.ipynb) | Find a station with verbose metadata, match contributing sources to the De Kooy precipitation series, and inspect a synoptic extension at Lauwersoog. [Open on MyBinder](https://mybinder.org/v2/gh/ECA-D/ecad_rodeo_demo/main?urlpath=%2Fdoc%2Ftree%2F2_blended_series_and_lineage.ipynb) |
-| Query and map a region | [`3_regional_queries.ipynb`](3_regional_queries.ipynb) | Find stations, query an illustrative Rhine-area polygon, and compare station coverage and provider lineage across both collections. [Open on MyBinder](https://mybinder.org/v2/gh/ECA-D/ecad_rodeo_demo/main?urlpath=%2Fdoc%2Ftree%2F3_regional_queries.ipynb) |
+| Discover API parameters and interpret non-blended data | [`1_nonblended_api_discovery.ipynb`](1_nonblended_api_discovery.ipynb) | Use the collection metadata and OpenAPI to build a small query, read CoverageJSON and quality flags, and inspect API errors. [Open on MyBinder](https://mybinder.org/v2/gh/ECA-D/ecad_demo_ogc_edr_api/main?urlpath=%2Fdoc%2Ftree%2F1_nonblended_api_discovery.ipynb) |
+| Trace how a blended series is built | [`2_blended_series_and_lineage.ipynb`](2_blended_series_and_lineage.ipynb) | Find a station with verbose metadata, match contributing sources to the De Kooy precipitation series, and inspect a synoptic extension at Lauwersoog. [Open on MyBinder](https://mybinder.org/v2/gh/ECA-D/ecad_demo_ogc_edr_api/main?urlpath=%2Fdoc%2Ftree%2F2_blended_series_and_lineage.ipynb) |
+| Query and map a region | [`3_regional_queries.ipynb`](3_regional_queries.ipynb) | Run the setup cell to install the mapping packages, then query an illustrative Rhine-area polygon and compare coverage and provider lineage across both collections. [Open on MyBinder](https://mybinder.org/v2/gh/ECA-D/ecad_demo_ogc_edr_api/main?urlpath=%2Fdoc%2Ftree%2F3_regional_queries.ipynb) |
 
 ## What Is MyBinder?
 
 MyBinder is a free service that turns a GitHub repository into a temporary interactive computing environment in the browser. You do not need to install Python, Jupyter, or any packages on your own computer.
 
-When you click the MyBinder badge, MyBinder will:
-
-1. Read this repository.
-2. Install the Python packages listed in `requirements.txt`.
-3. Start a Jupyter notebook session in your browser.
-4. Open the tutorial notebook so you can run the examples cell by cell.
+The MyBinder badge opens the getting-started notebook in a Jupyter session. When Binder builds the environment, it installs the Python packages listed in [`requirements.txt`](requirements.txt). Notebooks 0–2 run with those packages. The first setup cell in notebook 3 installs its additional packages into the current session.
 
 A notebook is an interactive document that mixes explanation text, Python code, and output such as tables or plots. To run a code cell, select it and press `Shift + Enter`, or use the run button in the notebook toolbar.
 
@@ -64,7 +59,13 @@ Use `bbox` or `country_code` to keep verbose responses small. For example, `/col
 
 ## Keeping the Tutorial Working
 
-The Python package versions in `requirements.txt` are pinned. This helps MyBinder and GitHub Actions build the same environment each time, instead of silently picking newer package versions that may behave differently.
+The requirements files pin the versions used by the tutorials and CI.
+
+| File | Packages and purpose |
+| --- | --- |
+| [`requirements.txt`](requirements.txt) | Requests for API calls, pandas and NumPy for tables and arrays, Matplotlib for plots, and xarray with netCDF4 to reopen the download in notebook 0. NumPy also supports the data libraries. |
+| [`requirements-regional.txt`](requirements-regional.txt) | Cartopy for map projections, Shapely for polygon geometry, and ipywidgets for the time slider. Notebook 3 installs them during setup. |
+| [`requirements-ci.txt`](requirements-ci.txt) | The base requirements and the kernel, execution client, and notebook converter used in GitHub Actions. Binder provides its own Jupyter environment. |
 
 The repository also includes a GitHub Actions workflow that runs the notebooks:
 
@@ -73,6 +74,6 @@ The repository also includes a GitHub Actions workflow that runs the notebooks:
 - every Monday at 06:00 UTC
 - manually, through the GitHub Actions tab
 
-The workflow installs the packages from `requirements.txt` and executes all four notebooks with `jupyter nbconvert`.
+The workflow installs `requirements-ci.txt` and executes all four notebooks with `jupyter nbconvert`. It runs notebook 3 last so its own setup cell installs the regional packages after notebooks 0–2 have run.
 
 Because these notebooks call a live API, a failing scheduled run can mean either the notebook broke or the remote service was temporarily unavailable. If a scheduled run fails, first re-run the workflow once from GitHub Actions before changing the notebooks.
