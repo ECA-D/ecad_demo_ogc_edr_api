@@ -50,6 +50,12 @@ Technical API documentation, examples, and settings are available from the API d
 
 https://api.meteogate.eu/eu-eumetnet-climate-observations/v1/docs
 
+## Observation end times
+
+Both ECA&D collections on MeteoGate label observations by the **end of the observation interval in UTC**. A midnight-to-midnight daily total stamped `2026-01-02T00:00:00Z` covers January 1. The archive at ecad.eu dates observations by the start of the interval. MeteoGate’s collection metadata attributes its end-time convention to the MetOcean EDR profile. OGC API – EDR defines how to filter observations with `datetime`. [ECA&D collection metadata](https://api.meteogate.eu/eu-eumetnet-climate-observations/v1/collections/ecad-nonblended) · [OGC API – EDR](https://docs.ogc.org/is/19-086r9/19-086r9.html)
+
+Daily observations can use different measurement windows. Check the parameter `description` for non-blended data. For blended data such as `rr`, check the contributing source’s parameter `description` in the verbose provider lineage for the date you are using. The [non-blended notebook](1_nonblended_api_discovery.ipynb#Read-daily-aggregation-windows) and [blended lineage notebook](2_blended_series_and_lineage.ipynb#Read-aggregation-windows-in-the-lineage) show where to find these descriptions.
+
 ## Station provider details
 
 Add `verbose=true` to `/collections/{collection_id}/locations` for either `ecad-nonblended` or `ecad-blended` to include `properties.provider` in each station feature. The default response contains station metadata such as name, coordinates, and elevation. The verbose response adds the providers, variables, and time ranges for each station. For blended series, it also identifies the source stations and synoptic messages that contribute to the series.
