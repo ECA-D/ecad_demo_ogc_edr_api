@@ -37,22 +37,30 @@ jobs:
           pip freeze
           jupyter nbconvert \
             --to notebook \
-            --execute basic_demo.ipynb \
-            --output /tmp/basic_demo.executed.ipynb \
+            --execute 0_getting_started.ipynb \
+            --output /tmp/0_getting_started.executed.ipynb \
             --ExecutePreprocessor.timeout=900
 
       - name: Execute advanced notebook
         run: |
           jupyter nbconvert \
             --to notebook \
-            --execute advanced_demo.ipynb \
-            --output /tmp/advanced_demo.executed.ipynb \
+            --execute 3_regional_queries.ipynb \
+            --output /tmp/3_regional_queries.executed.ipynb \
             --ExecutePreprocessor.timeout=1200
 
       - name: Execute blending notebook
         run: |
           jupyter nbconvert \
             --to notebook \
-            --execute blending_demo.ipynb \
-            --output /tmp/blending_demo.executed.ipynb \
+            --execute 2_blended_series_and_lineage.ipynb \
+            --output /tmp/2_blended_series_and_lineage.executed.ipynb \
+            --ExecutePreprocessor.timeout=1200
+
+      - name: Execute non-blended API discovery notebook
+        run: |
+          jupyter nbconvert \
+            --to notebook \
+            --execute 1_nonblended_api_discovery.ipynb \
+            --output /tmp/1_nonblended_api_discovery.executed.ipynb \
             --ExecutePreprocessor.timeout=1200

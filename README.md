@@ -1,13 +1,23 @@
 # ECA&D RODEO MyBinder tutorial
 
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/ECA-D/ecad_rodeo_demo/main?urlpath=%2Fdoc%2Ftree%2Fbasic_demo.ipynb)
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/ECA-D/ecad_rodeo_demo/main?urlpath=%2Fdoc%2Ftree%2F0_getting_started.ipynb)
 [![Test notebooks](https://github.com/ECA-D/ecad_rodeo_demo/actions/workflows/notebooks.yml/badge.svg)](https://github.com/ECA-D/ecad_rodeo_demo/actions/workflows/notebooks.yml)
 
-This repository is a simple setup for a MyBinder tutorial that demonstrates how to use the ECA&D non-blended and blended collections through the RODEO OGC Environmental Data Retrieval (EDR) API.
+## Start here
 
-The notebooks show how to inspect the collection, find stations, request station time series, use bounding-box and polygon queries, and download data in NetCDF format. The environment is intentionally small so it can be launched quickly on MyBinder.
+Work in [`0_getting_started.ipynb`](0_getting_started.ipynb) for the hands-on tutorial. Run it from top to bottom, then change `collection` in **Setup** from `ecad-nonblended` to `ecad-blended` and run the same station, bounding-box, and NetCDF examples again. The final example compares both collections for the same station.
 
-Each API query in the notebooks prints the full request URL before showing the result. This is useful for non-Python users too: you can see exactly what the API call looks like, copy the URL, and try it in a browser or another tool.
+[Open the hands-on tutorial on MyBinder](https://mybinder.org/v2/gh/ECA-D/ecad_rodeo_demo/main?urlpath=%2Fdoc%2Ftree%2F0_getting_started.ipynb)
+
+## Follow-up notebooks
+
+After the hands-on tutorial, explore how to discover and query non-blended data, then see how blended series are built and compare the collections across a region. Each notebook also runs independently.
+
+| What you want to do | Notebook | What you will work through |
+| --- | --- | --- |
+| Discover API parameters and interpret non-blended data | [`1_nonblended_api_discovery.ipynb`](1_nonblended_api_discovery.ipynb) | Use the collection metadata and OpenAPI to build a small query, read CoverageJSON and quality flags, and inspect API errors. [Open on MyBinder](https://mybinder.org/v2/gh/ECA-D/ecad_rodeo_demo/main?urlpath=%2Fdoc%2Ftree%2F1_nonblended_api_discovery.ipynb) |
+| Trace how a blended series is built | [`2_blended_series_and_lineage.ipynb`](2_blended_series_and_lineage.ipynb) | Find a station with verbose metadata, match contributing sources to the De Kooy precipitation series, and inspect a synoptic extension at Lauwersoog. [Open on MyBinder](https://mybinder.org/v2/gh/ECA-D/ecad_rodeo_demo/main?urlpath=%2Fdoc%2Ftree%2F2_blended_series_and_lineage.ipynb) |
+| Query and map a region | [`3_regional_queries.ipynb`](3_regional_queries.ipynb) | Find stations, query an illustrative Rhine-area polygon, and compare station coverage and provider lineage across both collections. [Open on MyBinder](https://mybinder.org/v2/gh/ECA-D/ecad_rodeo_demo/main?urlpath=%2Fdoc%2Ftree%2F3_regional_queries.ipynb) |
 
 ## What Is MyBinder?
 
@@ -22,17 +32,17 @@ When you click the MyBinder badge, MyBinder will:
 
 A notebook is an interactive document that mixes explanation text, Python code, and output such as tables or plots. To run a code cell, select it and press `Shift + Enter`, or use the run button in the notebook toolbar.
 
-You do not need to understand all the Python code to follow the API examples. For each request, look first at the printed URL in the cell output. That URL shows the endpoint, query parameters, time range, requested variable, and response format used by the API.
+The examples print request URLs in the cell output so you can inspect the endpoint and query parameters or try the request in a browser. Repeated requests in the historical polygon comparison share the same pattern and print one example URL.
 
 The MyBinder session is temporary. Any files created during the session, such as downloaded NetCDF files, may disappear when the session stops. If you want to keep results, download them from the notebook session before closing it.
 
 ## Project Context
 
-The examples use the ECA&D non-blended collection exposed through the EUMETNET Climate Observations API:
+The examples use the ECA&D non-blended and blended collections exposed through the EUMETNET Climate Observations API:
 
 https://api.meteogate.eu/eu-eumetnet-climate-observations/v1
 
-ECA&D contains European meteorological observations. The non-blended collection contains station series as provided by the data participants. More information about ECA&D is available at:
+ECA&D contains European meteorological observations. The non-blended collection contains station series as provided by the data participants. The blended collection fills gaps with observations from nearby stations and can extend recent series with synoptic data. More information about ECA&D is available at:
 
 https://www.ecad.eu
 
@@ -40,17 +50,17 @@ Technical API documentation, examples, and settings are available from the API d
 
 https://api.meteogate.eu/eu-eumetnet-climate-observations/v1/docs
 
-## Contents
+## Observation end times
 
-- `basic_demo.ipynb`: beginner-friendly walkthrough. It configures the API endpoint, retrieves station metadata with `/locations`, requests one station with `/locations/{id}`, queries observations with `/cube`, summarizes the returned station data, and downloads station data as NetCDF with `f=netCDF4`. Each request prints the API URL before processing the response.  
-  [Open `basic_demo.ipynb` on MyBinder](https://mybinder.org/v2/gh/ECA-D/ecad_rodeo_demo/main?urlpath=%2Fdoc%2Ftree%2Fbasic_demo.ipynb)
-- `advanced_demo.ipynb`: extended demonstration. It inspects collection metadata, plots the ECA&D station network, requests a De Bilt time series, demonstrates polygon queries using the Rhine basin, compares the number of stations in that polygon between the non-blended and blended collections, and shows the provider lineage of stations (`verbose=true`). The request helper also prints the URL for every API call.  
-  [Open `advanced_demo.ipynb` on MyBinder](https://mybinder.org/v2/gh/ECA-D/ecad_rodeo_demo/main?urlpath=%2Fdoc%2Ftree%2Fadvanced_demo.ipynb)
-- `blending_demo.ipynb`: explains how the blended collection is built up over time. It uses De Kooy, the example from the ECA&D help text, and Lauwersoog, which is extended with synoptic messages. It shows the provider lineage over time, and how to filter `/locations` with `bbox` or `country_code` when using `verbose=true`.  
-  [Open `blending_demo.ipynb` on MyBinder](https://mybinder.org/v2/gh/ECA-D/ecad_rodeo_demo/main?urlpath=%2Fdoc%2Ftree%2Fblending_demo.ipynb)
-- `requirements.txt`: Python packages installed by Binder.
-- `runtime.txt`: Python version used by MyBinder.
-- `.github/workflows/notebooks.yml`: GitHub Actions workflow that executes the notebooks automatically.
+Both ECA&D collections on MeteoGate label observations by the **end of the observation interval in UTC**. A midnight-to-midnight daily total stamped `2026-01-02T00:00:00Z` covers January 1. The archive at ecad.eu dates observations by the start of the interval. MeteoGate’s collection metadata attributes its end-time convention to the MetOcean EDR profile. OGC API – EDR defines how to filter observations with `datetime`. [ECA&D collection metadata](https://api.meteogate.eu/eu-eumetnet-climate-observations/v1/collections/ecad-nonblended) · [OGC API – EDR](https://docs.ogc.org/is/19-086r9/19-086r9.html)
+
+Daily observations can use different measurement windows. Check the parameter `description` for non-blended data. For blended data such as `rr`, check the contributing source’s parameter `description` in the verbose provider lineage for the date you are using. The [non-blended notebook](1_nonblended_api_discovery.ipynb#Read-daily-aggregation-windows) and [blended lineage notebook](2_blended_series_and_lineage.ipynb#Read-aggregation-windows-in-the-lineage) show where to find these descriptions.
+
+## Station provider details
+
+Add `verbose=true` to `/collections/{collection_id}/locations` for either `ecad-nonblended` or `ecad-blended` to include `properties.provider` in each station feature. The default response contains station metadata such as name, coordinates, and elevation. The verbose response adds the providers, variables, and time ranges for each station. For blended series, it also identifies the source stations and synoptic messages that contribute to the series.
+
+Use `bbox` or `country_code` to keep verbose responses small. For example, `/collections/ecad-nonblended/locations?country_code=NL&verbose=true` requests provider details for stations in the Netherlands.
 
 ## Keeping the Tutorial Working
 
@@ -63,10 +73,6 @@ The repository also includes a GitHub Actions workflow that runs the notebooks:
 - every Monday at 06:00 UTC
 - manually, through the GitHub Actions tab
 
-The workflow installs the packages from `requirements.txt` and executes all three notebooks with `jupyter nbconvert`. This is similar to how users experience the notebooks on MyBinder: if a dependency changes, an API response changes, or a notebook cell fails, the workflow should fail and make the problem visible.
+The workflow installs the packages from `requirements.txt` and executes all four notebooks with `jupyter nbconvert`.
 
 Because these notebooks call a live API, a failing scheduled run can mean either the notebook broke or the remote service was temporarily unavailable. If a scheduled run fails, first re-run the workflow once from GitHub Actions before changing the notebooks.
-
-## Run on MyBinder
-
-Click the MyBinder badge above to launch the basic tutorial in a browser, or use one of the notebook-specific links in the contents section. MyBinder will build the environment from this repository, install the packages listed in `requirements.txt`, and open the selected notebook.
